@@ -1,9 +1,9 @@
 // The Strata engine as the exam room uses it: typings for the web kit's page scripts
 // (engine/strata-loader.js and engine/strata-kit.js, classic scripts that define window globals)
-// and thin wrappers over the host's calls (engine/host.cpp: tangle_mesh, tangle_lights, ...).
+// and thin wrappers over the host's calls (room-kit's engine/host.cpp: tangle_mesh, tangle_lights, ...).
 //
-// The engine is Tangle's prebuilt "static room" host (Preponderous-Software/tangle, MIT), used
-// unchanged: Strata 0.7.0 with web kit 1.1.
+// The engine is room-kit's prebuilt "static room" host (Preponderous-Software/room-kit, MIT; first
+// built for Tangle), vendored unchanged at the commit in tools/room-kit/PIN.
 
 import type { MeshBuilder } from "./mesh.ts";
 
