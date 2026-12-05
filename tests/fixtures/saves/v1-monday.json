@@ -1,0 +1,3 @@
+{
+  "casework.fp.save": "{\"version\":1,\"at\":{\"location\":\"office\",\"x\":9.319989879377115,\"z\":-6.3261752464166365,\"yaw\":-0.5859877559829891},\"active\":null,\"cases\":{},\"looked\":{},\"story\":{\"version\":1,\"day\":1,\"beat\":\"evening\",\"seen\":[\"said:enter:office@1\",\"read:welcome-letter\",\"talk:mentor\",\"talk:investigator\",\"talk:tech\"],\"flags\":{\"at:office\":true,\"met:mentor\":true,\"met:investigator\":true,\"met:tech\":true}}}"
+}

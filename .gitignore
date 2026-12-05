@@ -3,3 +3,4 @@ dist/
 shots/
 engine/.build/
 .claude/
+dist-release/
