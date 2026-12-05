@@ -1,0 +1,7 @@
+{
+  "api": null,
+  "pages": [
+    {"page": "play.html", "ready": "window.__fp && window.__strataKit", "settle": 2000},
+    {"page": "spike/exam-room.html?quality=0", "ready": "window.__exam && window.__exam.mode !== 'loading'", "expect": "window.__exam.mode === '3d'"}
+  ]
+}
