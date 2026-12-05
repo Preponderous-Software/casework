@@ -256,9 +256,11 @@ To play locally, build and then serve the repo root with any static server, for 
 `python3 -m http.server 8770`, and open http://localhost:8770/ (or http://localhost:8770/play.html
 for first person).
 
-The 3D exam room spike is `spike/exam-room.html` (serve the repo root after `npm run build`). Its
-engine in `engine/` is [Tangle](https://github.com/Preponderous-Software/tangle)'s prebuilt Strata
-host (MIT), reused unchanged.
+The 3D exam room spike is `spike/exam-room.html` (serve the repo root after `npm run build`). The
+engine in `engine/` (a prebuilt Strata host, MIT, first built for
+[Tangle](https://github.com/Preponderous-Software/tangle)) is vendored, pinned, from
+[room-kit](https://github.com/Preponderous-Software/room-kit), which builds it: `tools/room-kit/update.sh`
+pulls a newer one in, and `tools/room-kit/check.sh` (in CI) fails if it drifts.
 
 ## Accuracy
 

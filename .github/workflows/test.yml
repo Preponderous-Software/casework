@@ -24,6 +24,11 @@ jobs:
         npm run typecheck
         npm test
         npm run build
+      # the vendored room kit (tools/room-kit) is the pinned room-kit commit, unedited
+      extra-check: tools/room-kit/check.sh
+      playwright: "1.61.1"
+      # boots the game in headless Chromium and walks into its rooms; fails on any console error
+      smoke: node tools/room-kit/smoke.cjs
       deploy-node: true
       deploy-prepare: |
         npm ci && npm run build
