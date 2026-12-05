@@ -11,9 +11,9 @@
     "shots:case": "node tools/case-shots.cjs"
   },
   "devDependencies": {
-    "typescript": "5.8.3",
-    "@types/node": "22.15.30",
-    "playwright": "1.61.1"
+    "typescript": "7.0.2",
+    "@types/node": "26.6.11",
+    "playwright": "1.65.2"
   },
   "license": "MIT"
 }
