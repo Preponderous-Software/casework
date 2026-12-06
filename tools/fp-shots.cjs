@@ -63,12 +63,16 @@ const WEEK = ["night-shift", "kitchen-floor", "basement-stairs"];
     await page.waitForSelector(".fp-say:not([hidden])");
     await page.waitForFunction(() => !document.querySelector(".fp-say")?.classList.contains("typing"), null, { timeout: 15000 }).catch(() => {});
   };
+  /** Give the game frames to recompute the walking aim until it is `id`, for up to 5 s (the caller checks). */
+  const settleAim = (id) => page.waitForFunction((i) => window.__fp.state.aim === i, id, { timeout: 5000 }).catch(() => {});
   /** Walk up to an interactable, check the crosshair is on it, and use it. */
   const use = async (id, { keepSay = false } = {}) => {
     await dismiss();
     const ok = await page.evaluate((i) => window.__fp.approach(i), id);
     if (!ok) fail(`can't reach ${id}`);
-    await page.waitForTimeout(250);
+    // aim is recomputed on the next animation frame, which can take well over 250 ms in headless
+    // software-rendered Chromium: wait for it rather than sleep and read it once.
+    await settleAim(id);
     const s = await state();
     if (s.aim !== id) fail(`aiming at ${s.aim}, wanted ${id} (at ${s.location} ${s.x.toFixed(2)},${s.z.toFixed(2)})`);
     await page.evaluate(() => window.__fp.interact());
@@ -185,8 +189,11 @@ const WEEK = ["night-shift", "kitchen-floor", "basement-stairs"];
         await page.waitForFunction((p) => window.__fp.state.pose === p, pose);
         await page.waitForTimeout(1300);
       }
-      await page.evaluate((r) => window.__fp.lookAtRegion(r), f.region);
-      await page.waitForTimeout(250);
+      // The body may still be turning (slow frames stretch the turn past the sleep above), and
+      // the crosshair picks nothing until it stops: re-aim on every poll until the pick lands.
+      await page
+        .waitForFunction((r) => (window.__fp.lookAtRegion(r), window.__fp.state.examAim === r), f.region, { timeout: 5000 })
+        .catch(() => {});
       s = await state();
       if (s.examAim !== f.region) fail(`looking at ${f.region} but the crosshair picks ${s.examAim}`);
       if (first && !pickShot) {
