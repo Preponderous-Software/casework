@@ -238,8 +238,9 @@ npm run play -- night-shift < moves.txt
 - Screenshots are made by `npm run shots` (see `tools/shots.cjs`), which plays one drill with a
   fixed seed (`?seed=99`) at phone and desktop sizes and fails on console errors or overflow.
 - Architecture: ports and adapters. `src/kernel` (skills, lessons, review: reusable by other
-  games), `src/casework` (the game rules), `src/adapters` (web UI, storage, Strata 3D). The layer
-  rule is enforced by `tests/layers.test.ts`.
+  games), `src/casework` (the game rules), `src/adapters` (first person, the classic web pages,
+  storage, the Strata 3D exam room, the terminal). The layer rule is enforced by
+  `tests/layers.test.ts`.
 
 ## Development
 
