@@ -35,7 +35,8 @@ const ctx = () => ({ skills });
 const clock = (h: number) => toClock(def.foundAt, h);
 const out = (s = "") => console.log(s);
 
-const HELP = `Commands:
+// a function, not a constant, so the turn line reads the pose when help is typed
+const help = () => `Commands:
   look                      what you know so far
   run <procedure>           ${def.procedures.map((p) => p.id).join(", ")}
   examine <region>          head, jaw, neck, chest, abdomen, back, left-arm, right-arm, left-leg, right-leg
@@ -129,7 +130,7 @@ function handle(line: string): boolean {
     case "":
       return true;
     case "help":
-      out(HELP);
+      out(help());
       return true;
     case "look":
       look();
