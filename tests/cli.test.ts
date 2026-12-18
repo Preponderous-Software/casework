@@ -28,6 +28,12 @@ test("the basement case, played in the terminal, catches the timeline trap", () 
   assert.match(r.stdout, /Tomás Ortiz/);
 });
 
+test("help says which way the next turn will put the body", () => {
+  const r = run("night-shift", ["help", "turn", "help"]);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /\(face down\)[\s\S]*The body is now face down\.[\s\S]*\(face up\)/);
+});
+
 test("an unknown case lists the real ones", () => {
   const r = run("no-such-case", []);
   assert.equal(r.status, 1);
