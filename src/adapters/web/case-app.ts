@@ -13,6 +13,7 @@ import type { Pack } from "./content.ts";
 import { button, el, masteryLabel, toast } from "./dom.ts";
 import { ICONS } from "./icons.ts";
 import { openLesson } from "./lesson-sheet.ts";
+import { caseReached } from "./reached.ts";
 
 const SPAN = 16;
 const STEP = 0.25;
@@ -55,6 +56,7 @@ export function startCaseApp(ports: CasePorts): void {
   function apply(cmd: Command): Event[] {
     const r = step(def, state, cmd, ctx());
     state = r.state;
+    caseReached(r.events);
     ports.saveProgress(state.signed ? null : state);
     for (const e of r.events) {
       if (e.type === "rejected") toast(e.reason);

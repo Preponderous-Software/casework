@@ -18,6 +18,7 @@ import { v3 } from "../exam3d/geometry.ts";
 import type { Pack } from "../web/content.ts";
 import { button, el } from "../web/dom.ts";
 import { openLesson } from "../web/lesson-sheet.ts";
+import { announce, caseReached, weekReached } from "../web/reached.ts";
 import { createControls } from "./controls.ts";
 import { closePanel, openPanel, panelOpen, renderBoard, renderDebrief, renderDesk, renderNotebook, renderShelf, skillName, type CaseCtx } from "./panels.ts";
 import { promptFor, SCENE_PROCEDURE, sceneLocationId, unlookedSceneFindings, visibleFindings } from "./rules.ts";
@@ -118,6 +119,7 @@ export async function startGame(p: GamePorts): Promise<void> {
 
   async function tell(e: story.StoryEvent): Promise<void> {
     const r = story.storyStep(storyState, e);
+    weekReached(storyState, r.state);
     storyState = r.state;
     refreshObjective();
     if (r.say.length) await say(r.say);
@@ -147,6 +149,7 @@ export async function startGame(p: GamePorts): Promise<void> {
     if (!def || !s) return [];
     const r = reduce(def, s, cmd, ctx());
     save = { ...save, cases: { ...save.cases, [def.id]: r.state } };
+    caseReached(r.events);
     for (const e of r.events) {
       if (e.type === "rejected") {
         hud.toast(e.reason);
@@ -251,6 +254,7 @@ export async function startGame(p: GamePorts): Promise<void> {
         if (fresh || !cases[id]) {
           cases[id] = startCase(def);
           lookedNow[id] = [];
+          announce("case-taken");
         }
         save = { ...save, active: id, cases, looked: lookedNow };
         void tell({ kind: "case-started", caseId: id });
