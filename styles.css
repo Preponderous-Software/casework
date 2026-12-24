@@ -199,6 +199,8 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .theme-switch { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); z-index: 25; display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--card); box-shadow: 0 2px 10px rgb(0 0 0 / 0.12); }
 .theme-switch button { font: 600 0.75rem/1 var(--mono); padding: 9px 11px; min-height: 34px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
 .theme-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+/* On a phone the switch gets a row of its own above the title, which also leaves the arcade's back arrow an empty corner. */
+@media (max-width: 600px) { .top, #app > .hero { padding-top: 58px; } }
 
 /* ---------- wide layouts (desktop and tablets in landscape) ---------- */
 .col { display: grid; gap: 14px; align-content: start; min-width: 0; }
